@@ -1,0 +1,93 @@
+.page {
+  padding: 20px;
+  font-family: Arial;
+  background: #f5f6fa;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* =========================
+   TITLE
+========================= */
+.title {
+  margin-bottom: 15px;
+}
+
+/* =========================
+   🎯 CANVA MAIN CANVAS
+========================= */
+.canvas {
+  position: relative;
+
+  width: 100%;
+  max-width: 1100px;
+
+  /* Canva slide ratio */
+  aspect-ratio: 16 / 9;
+
+  background: #ffffff;
+
+  border-radius: 16px;
+  border: 1px solid #e5e7eb;
+
+  overflow: hidden;
+
+  box-shadow:
+    0 10px 30px rgba(0,0,0,0.08),
+    0 2px 8px rgba(0,0,0,0.04);
+
+  transform: scale(1);
+  transform-origin: center;
+
+  /* ⭐ IMPORTANT: makes absolute children stable */
+  display: block;
+}
+
+/* =========================
+   ELEMENT BASE
+========================= */
+.element {
+  position: absolute;
+  pointer-events: none; /* Canva-like preview mode */
+}
+
+/* =========================
+   RECT (IMPORTANT FIX)
+========================= */
+.rect {
+  position: absolute;
+
+  /* smooth rendering */
+  will-change: transform;
+}
+
+/* =========================
+   TEXT
+========================= */
+.text {
+  position: absolute;
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.2;
+}
+
+/* =========================
+   OPTIONAL: make preview more "designed"
+========================= */
+
+/* soft grid feel (optional Canva vibe) */
+.canvas::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+
+  background-image:
+    linear-gradient(to right, rgba(0,0,0,0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0,0,0,0.02) 1px, transparent 1px);
+
+  background-size: 40px 40px;
+
+  pointer-events: none;
+}

@@ -1,0 +1,255 @@
+<div class="editor-shell">
+
+  <header class="topbar">
+    <div class="logo-area">
+      <div class="logo-icon">✦</div>
+      <div class="title-meta">
+        <input
+          *ngIf="portfolio"
+          type="text"
+          class="portfolio-name-input"
+          [(ngModel)]="portfolio.title"
+          (input)="onTitleChange()"
+          placeholder="Untitled Portfolio"
+          [disabled]="isReadOnly"
+        />
+        <span>Portfolio Builder</span>
+      </div>
+    </div>
+
+    <div class="actions">
+      <ng-container *ngIf="!isReadOnly">
+        <button class="btn" (click)="undo()">↩ Undo</button>
+        <button class="btn" (click)="redo()">↪ Redo</button>
+        <button class="btn" (click)="addText()">✏ Text</button>
+        <button class="btn" (click)="addRect()">◻ Shape</button>
+        <button class="btn" (click)="addCircle()">⬤ Circle</button>
+
+        <label class="btn upload-btn">
+          🖼 Image
+          <input type="file" hidden accept="image/*" (change)="uploadImage($event)"/>
+        </label>
+      </ng-container>
+
+      <select *ngIf="isPresenting || isReadOnly" [(ngModel)]="presentationMode" (change)="calculatePresentScale()" class="btn" style="background: #3f3f46; color: white; border: none; padding: 0 8px;">
+        <option value="fit">💻 Fit Screen</option>
+        <option value="fill">📺 Fill Screen</option>
+      </select>
+
+      <button class="btn success" (click)="exportPNG()">PNG</button>
+      <button class="btn success" (click)="exportPDF()">PDF</button>
+
+      <button class="btn info" (click)="copyLink()" [disabled]="!portfolio?.id">
+        <span *ngIf="!isViewCopied">🔗 Copy Link</span>
+        <span *ngIf="isViewCopied" style="color: #10b981; font-weight: 600;">✅ Copied!</span>
+      </button>
+
+      <button *ngIf="!isReadOnly" class="btn info" (click)="copyShareLink()" [disabled]="!portfolio?.id">
+        <span *ngIf="!isShareCopied">👥 Share Edit</span>
+        <span *ngIf="isShareCopied" style="color: #10b981; font-weight: 600;">✅ Copied!</span>
+      </button>
+
+      <button class="btn primary" (click)="previewPresentation()">Present</button>
+
+      <button *ngIf="!isReadOnly" class="btn" (click)="toggleProperties()">
+        {{ isPropertiesCollapsed ? '🔮 Show Panel' : '🔮 Hide Panel' }}
+      </button>
+    </div>
+  </header>
+
+  <div class="workspace"
+       [style.gridTemplateColumns]="isReadOnly ? '1fr' : ('320px 1fr ' + (isPropertiesCollapsed ? '0px' : '320px'))">
+
+    <aside class="sidebar" *ngIf="!isReadOnly">
+      <div class="panel">
+        <h3>Pages ({{ design.pages?.length || 1 }})</h3>
+        <div class="page-action-row" style="display: flex; gap: 6px; margin-bottom: 12px;">
+          <button class="template-btn" style="padding: 8px; font-size: 12px; flex: 1; margin-bottom: 0;" (click)="addPage()">➕ Add Page</button>
+          <button class="template-btn" style="padding: 8px; font-size: 12px; flex: 1; margin-bottom: 0;" (click)="duplicateCurrentPage()">📋 Copy</button>
+        </div>
+
+        <div class="page-list">
+          <div
+            *ngFor="let page of design.pages; let i = index"
+            class="layer"
+            [class.active]="i === currentPageIndex"
+            (click)="switchPage(i)"
+          >
+            <span class="page-text">📄 Page {{ i + 1 }}</span>
+
+            <span
+              *ngIf="design.pages.length > 1"
+              class="delete-page-icon"
+              (click)="$event.stopPropagation(); deleteCurrentPage()"
+            >
+      ❌
+    </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Templates (Current Page)</h3>
+        <button class="template-btn" (click)="loadTemplate('pink')">🌸 Pink Portfolio</button>
+        <button class="template-btn" (click)="loadTemplate('modern')">💎 Modern Portfolio</button>
+      </div>
+
+      <div class="panel">
+        <h3>Layers (Current Page)</h3>
+        <div *ngFor="let el of currentElements; let i=index; trackBy: trackByElementId" class="layer" [class.active]="selected===el" (click)="select(el)">
+          <span style="font-size: 13px;">
+            {{ el.type === 'text' ? '📝' : el.type === 'image' ? '🖼' : '◻' }}
+          </span>
+          <span style="text-transform: capitalize;">
+            {{ el.type }} {{ i + 1 }}
+          </span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="canvas-wrapper" #canvasWrapper>
+      <div
+        #presentationContainer
+        class="presentation-container"
+        [class.in-present]="isPresenting"
+      >
+        <div
+          #canvasRef
+          class="canvas"
+          [class.in-present]="isPresenting"
+          [style.width.px]="design.width"
+          [style.height.px]="design.height"
+          [style.transform]="isPresenting ?
+            ('translate(' + presentLeft + 'px,' + presentTop + 'px) scale(' + presentScale + ')') :
+            ('translate(-50%, -50%) scale(' + (zoom || 1) + ')')
+          "
+        >
+          <div class="canvas-pattern"></div>
+
+          <ng-container *ngFor="let el of currentElements; trackBy: trackByElementId">
+            <div
+              *ngIf="el.type==='text'"
+              #editableText
+              class="canvas-item"
+              [class.selected]="selected===el"
+              [ngStyle]="getStyle(el)"
+              [attr.data-id]="el.id"
+              [attr.contenteditable]="(!isReadOnly && !isPresenting && editingTextId === el.id) ? 'true' : 'false'"
+              (mousedown)="onTextMouseDown(el,$event)"
+              (click)="select(el)"
+              (dblclick)="editText(el,$event)"
+              (focus)="initText(el,$event)"
+              (input)="updateText(el,$event)"
+              (blur)="onTextBlur(el)"
+            ></div>
+
+            <div
+              *ngIf="el.type==='rect'"
+              class="canvas-item"
+              [class.selected]="selected===el"
+              [ngStyle]="getStyle(el)"
+              (mousedown)="startDrag(el,$event)"
+              (click)="select(el)"
+            ></div>
+
+            <div
+              *ngIf="el.type==='circle'"
+              class="canvas-item"
+              [class.selected]="selected===el"
+              [ngStyle]="getStyle(el)"
+              (mousedown)="startDrag(el,$event)"
+              (click)="select(el)"
+            ></div>
+
+            <img
+              *ngIf="el.type==='image'"
+              [src]="el.src"
+              class="canvas-item"
+              [class.selected]="selected===el"
+              [ngStyle]="getStyle(el)"
+              (mousedown)="startDrag(el,$event)"
+              (click)="select(el)"
+            />
+
+            <div
+              *ngIf="!isReadOnly && !isPresenting && selected===el"
+              class="resize-handle"
+              [style.left.px]="el.x+(el.width||100)-6"
+              [style.top.px]="el.y+(el.height||40)-6"
+              (mousedown)="resize(el,$event)"
+            ></div>
+          </ng-container>
+
+          <div *ngIf="currentElements.length===0" class="empty-state">
+            ✨ Page {{ currentPageIndex + 1 }} is Empty. Start Creating!
+          </div>
+        </div>
+
+        <div class="presentation-controls" *ngIf="isPresenting">
+          <button [disabled]="currentPageIndex === 0" (click)="$event.stopPropagation(); prevPage()">◀ Prev</button>
+          <span>Page {{ currentPageIndex + 1 }} / {{ design.pages.length }}</span>
+          <button [disabled]="currentPageIndex === design.pages.length - 1" (click)="$event.stopPropagation(); nextPage()">Next ▶</button>
+          <button class="exit-btn" (click)="$event.stopPropagation(); exitPresentMode()">Exit</button>
+        </div>
+
+      </div>
+    </main>
+
+    <aside class="properties" *ngIf="!isReadOnly" [class.collapsed]="isPropertiesCollapsed">
+      <div class="properties-inner" *ngIf="!isPropertiesCollapsed">
+        <h3>Properties</h3>
+        <ng-container *ngIf="selected">
+          <label>Color</label>
+          <input type="color" [(ngModel)]="selected.color" (change)="triggerAutosave()">
+
+          <ng-container *ngIf="selected.type==='text'">
+            <label>Font Size</label>
+            <input type="range" min="12" max="120" [(ngModel)]="selected.fontSize" (input)="triggerAutosave()">
+
+            <label>Font Family</label>
+            <select [(ngModel)]="selected.fontFamily" (change)="triggerAutosave()">
+              <option value="Inter">Inter</option>
+              <option value="Poppins">Poppins</option>
+              <option value="Outfit">Outfit</option>
+              <option value="DM Sans">DM Sans</option>
+              <option value="Plus Jakarta Sans">Plus Jakarta Sans</option>
+            </select>
+          </ng-container>
+
+          <label *ngIf="selected.width">Width</label>
+          <input *ngIf="selected.width" type="number" [(ngModel)]="selected.width" (input)="triggerAutosave()">
+
+          <label *ngIf="selected.height">Height</label>
+          <input *ngIf="selected.height" type="number" [(ngModel)]="selected.height" (input)="triggerAutosave()">
+
+          <label *ngIf="selected.radius !== undefined">Radius</label>
+          <input *ngIf="selected.radius !== undefined" type="range" min="0" max="100" [(ngModel)]="selected.radius" (input)="triggerAutosave()">
+
+          <button class="delete-btn" (click)="deleteSelected()">Delete Element</button>
+        </ng-container>
+
+        <div *ngIf="!selected" class="no-selection">
+          Select an element to edit properties
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+  <div class="system-modal-backdrop" *ngIf="systemModal.visible">
+    <div class="system-modal-box" [ngClass]="systemModal.type">
+      <div class="system-modal-header">
+        <h3>{{ systemModal.title }}</h3>
+        <button class="close-btn" (click)="closeSystemModal()">&times;</button>
+      </div>
+      <div class="system-modal-body">
+        <p>{{ systemModal.message }}</p>
+      </div>
+      <div class="system-modal-footer">
+        <button class="btn btn-secondary" (click)="closeSystemModal()">Cancel</button>
+        <button *ngIf="systemModal.showConfirm" class="btn btn-confirm" (click)="confirmSystemModal()">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+</div>

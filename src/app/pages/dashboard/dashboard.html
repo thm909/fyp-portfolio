@@ -1,0 +1,185 @@
+<div class="dashboard">
+
+  <!-- HEADER -->
+
+  <div class="header">
+
+    <div class="logo">
+
+      <div class="logo-circle">
+        ✦
+      </div>
+
+      <div>
+        <h1>Portfolio Dashboard</h1>
+        <p>Manage your creative work</p>
+      </div>
+
+    </div>
+
+    <div class="actions">
+
+      <input
+        [(ngModel)]="searchText"
+        (input)="search()"
+        placeholder="Search portfolios..."
+      />
+
+      <button
+        class="primary"
+        (click)="create()"
+      >
+        + New
+      </button>
+
+      <button
+        (click)="openTemplates()"
+      >
+        Templates
+      </button>
+
+      <button
+        (click)="openSettings()"
+      >
+        Settings
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- FEATURED -->
+
+  <div
+    *ngIf="featured"
+    class="featured"
+  >
+
+    <div>
+
+      <span class="badge">
+        Featured
+      </span>
+
+      <h2>
+        {{ featured.title || 'Untitled Portfolio' }}
+      </h2>
+
+      <p>
+        {{ featured.description || 'No description yet' }}
+      </p>
+
+      <button
+        class="primary"
+        (click)="openPortfolio(featured!)"
+      >
+        Open Editor
+      </button>
+
+    </div>
+
+    <img
+      [src]="getThumbnail(featured!)"
+    />
+
+  </div>
+
+  <!-- GRID -->
+
+  <div class="grid">
+
+    <!-- LIST -->
+
+    <div>
+
+      <h3>
+        All Portfolios
+      </h3>
+
+      <div
+        class="card"
+        *ngFor="let p of filtered; trackBy: trackById"
+        (click)="openPortfolio(p)"
+      >
+
+        <img
+          [src]="getThumbnail(p)"
+        />
+
+        <div>
+
+          <h4>
+            {{ p.title || 'Untitled' }}
+          </h4>
+
+          <p>
+            {{ p.description || 'No description' }}
+          </p>
+
+          <span class="date">
+
+            {{
+              p.updatedAt
+              ? (p.updatedAt | date:'short')
+              : 'No date'
+            }}
+
+          </span>
+
+        </div>
+
+        <button
+          class="delete-btn"
+          (click)="deletePortfolio(p.id, $event)"
+        >
+          Delete
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- RECENT -->
+
+    <div class="recent">
+
+      <h3>
+        Recent
+      </h3>
+
+      <div
+        class="recent-item"
+        *ngFor="let p of recentList"
+        (click)="openPortfolio(p)"
+      >
+
+        <img
+          [src]="getThumbnail(p)"
+        />
+
+        <div>
+
+          <p>
+            {{ p.title || 'Untitled' }}
+          </p>
+
+          <span>
+            Recently opened
+          </span>
+
+        </div>
+
+      </div>
+
+      <div
+        *ngIf="recentList.length === 0"
+        class="empty"
+      >
+        No recent items
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

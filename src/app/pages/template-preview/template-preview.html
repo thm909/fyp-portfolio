@@ -1,0 +1,32 @@
+<div class="page">
+
+  <h2>{{ template?.name }}</h2>
+
+  <div class="canvas">
+
+    <div *ngFor="let el of design?.elements">
+
+      <!-- ======================
+           RECT / SHAPE SUPPORT
+      ====================== -->
+      <div *ngIf="el.type === 'rect'"
+           class="rect"
+           [ngStyle]="getRectStyle(el)">
+      </div>
+
+      <!-- ======================
+           TEXT SUPPORT
+      ====================== -->
+      <div *ngIf="el.type === 'text'"
+           class="text"
+           [ngStyle]="getTextStyle(el)">
+
+        {{ el.value }}
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

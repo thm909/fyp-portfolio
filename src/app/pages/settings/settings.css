@@ -1,0 +1,111 @@
+/* =======================================================
+   REFINED SETTINGS SYSTEM (Luxury SaaS Aesthetic)
+   统一使用 Outfit (主) + Sora (元) 字体架构
+======================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Sora:wght@300;400;500;600;700&display=swap');
+
+.settings {
+  min-height: 100vh;
+  padding: 40px;
+  background: #fcfaff; /* 极光白紫底色 */
+  font-family: 'Outfit', sans-serif;
+  color: #1e1b4b; /* 深紫黑主文本 */
+}
+
+/* ===== TOP BAR ===== */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.topbar h1 { font-size: 32px; font-weight: 800; letter-spacing: -0.02em; }
+.topbar p { margin: 4px 0 0; font-size: 14px; color: #7c7a94; }
+
+/* ===== LAYOUT ===== */
+.layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 32px;
+  max-width: 950px;
+}
+
+/* ===== SIDEBAR (Notion-style) ===== */
+.sidebar {
+  padding: 12px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.7);
+  border: 1px solid rgba(139, 92, 246, 0.1);
+}
+
+.menu {
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  color: #7c7a94;
+  transition: all 0.2s;
+}
+
+.menu:hover { background: #f3f0ff; color: #8b5cf6; }
+.menu.active { background: #8b5cf6; color: white; }
+
+/* ===== CARD (Glassmorphism) ===== */
+.card {
+  padding: 28px;
+  border-radius: 20px;
+  background: white;
+  border: 1px solid rgba(224, 217, 240, 0.5);
+  box-shadow: 0 10px 25px rgba(139, 92, 246, 0.05);
+  transition: 0.3s;
+}
+
+.card:hover { box-shadow: 0 15px 35px rgba(139, 92, 246, 0.08); }
+
+/* ===== PROFILE ===== */
+.profile-header { display: flex; align-items: center; gap: 20px; }
+.profile-header img { width: 72px; height: 72px; border-radius: 20px; border: 2px solid #ede9fe; }
+.profile-header h2 { margin: 0; font-size: 20px; }
+.profile-header span { font-family: 'Sora', sans-serif; font-size: 12px; color: #7c7a94; }
+
+/* ===== FORM ===== */
+.field { margin-bottom: 20px; }
+.field label {
+  font-family: 'Sora', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #7c7a94;
+}
+.field input {
+  width: 100%;
+  padding: 14px;
+  margin-top: 8px;
+  border-radius: 12px;
+  border: 1px solid #e9e3f5;
+  font-family: inherit;
+  transition: 0.3s;
+}
+.field input:focus { border-color: #8b5cf6; box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.1); }
+
+/* ===== BUTTON SYSTEM ===== */
+.btn {
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid #e9e3f5;
+  transition: 0.25s;
+}
+
+.btn.primary { background: #8b5cf6; color: white; border: none; }
+.btn.subtle { background: #f3f0ff; color: #8b5cf6; border: none; }
+.btn.danger-btn { background: #fef2f2; color: #ef4444; border: 1px solid #fecaca; }
+.btn:hover { transform: translateY(-2px); }
+
+/* ===== DANGER CARD ===== */
+.card.danger { border-color: #fee2e2; }

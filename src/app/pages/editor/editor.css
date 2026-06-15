@@ -1,0 +1,828 @@
+
+:host {
+  /* 🌤️ 顶级浅色极简/北欧日光暖白调色盘 - 融入浅紫 Luxury SaaS 灵感 */
+  --bg-main: #fcfaff;        /* 微调为带极浅紫底色的纯净白 */
+  --bg-surface: #ffffff;
+  --border-muted: #e9e3f5;   /* 边框微缝融入淡紫色 */
+  --text-main: #1e1b4b;      /* 深紫黑（代替死板的纯黑），提升对比度质感 */
+  --text-muted: #7c7a94;     /* 带有灰紫调的次要文字色 */
+
+  /* 🔮 ⚡ 升级系统灵魂核心色：高阶浅丁香紫与浪漫薰衣草流光渐变 */
+  --primary: #8b5cf6;        /* 核心主色：明亮典雅的现代紫 */
+  --primary-glow: rgba(139, 92, 246, 0.05);
+  --primary-gradient: linear-gradient(135deg, #a78bfa, #8b5cf6, #6366f1); /* 浅紫到柔蓝的丝滑过渡 */
+  --success-gradient: linear-gradient(135deg, #10b981, #059669);
+  --danger-gradient: linear-gradient(135deg, #f43f5e, #e11d48);
+  --logo-gradient: linear-gradient(135deg, #ede9fe, #ddd6fe);
+
+  display: block;
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--bg-main);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ① 全局字体与环境淡紫微光背景 */
+.editor-shell {
+  height: 100vh;
+  font-family: 'Outfit', sans-serif;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(167, 139, 250, 0.08), transparent 40%), /* 注入浪漫淡紫光晕 */
+    radial-gradient(circle at 100% 100%, rgba(99, 102, 241, 0.04), transparent 40%),
+    var(--bg-main);
+  color: var(--text-main);
+  letter-spacing: -0.01em;
+}
+
+/* ================= ⑤ 顶栏升级 Apple 风格 ================= */
+
+.topbar {
+  height: 64px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 24px;
+
+  /* 极致毛玻璃与柔紫色高光微缝边框 */
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border-bottom: 1px solid rgba(233, 227, 245, 0.6);
+  box-shadow: 0 8px 40px rgba(139, 92, 246, 0.02); /* 投影微调为淡紫色基调 */
+
+  position: relative;
+  z-index: 100;
+}
+
+/* ⑪ Logo Area 灵魂细节雕琢 */
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-area h2 {
+  font-family: 'Sora', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+  line-height: 1.2;
+}
+
+.logo-area span {
+  font-family: 'Sora', sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.logo-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #c084fc, #a78bfa); /* 换用明亮奢华的浅紫双色渐变 */
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow:
+    0 4px 14px rgba(167, 139, 250, 0.25),
+    inset 0 1px 1px rgba(255, 255, 255, 0.4);
+  text-shadow: 0 1px 2px rgba(139, 92, 246, 0.1);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.logo-area:hover .logo-icon {
+  transform: rotate(-5deg) scale(1.04);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ================= ⑥ 按钮升级（Linear 灵动反馈） ================= */
+
+.btn {
+  border: 1px solid var(--border-muted);
+  padding: 8px 16px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 12px;
+  font-family: inherit;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  background: #ffffff;
+  color: #64748b;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 1px 2px rgba(139, 92, 246, 0.01);
+}
+
+.btn:hover {
+  background: #fdfcff;        /* 悬浮微带浪漫浅紫 */
+  border-color: #ddd6fe;      /* 悬浮时边框呈现明亮紫痕 */
+  color: var(--primary);     /* 悬浮文字染上主紫色 */
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(139, 92, 246, 0.06);
+}
+
+.btn:active {
+  transform: scale(0.97) translateY(0);
+}
+
+.primary {
+  color: #ffffff;
+  background: var(--primary-gradient);
+  border: 1px solid transparent;
+  box-shadow: 0 4px 14px rgba(139, 92, 246, 0.2);
+}
+
+.primary:hover {
+  background: linear-gradient(135deg, #9333ea, #7c3aed, #4f46e5); /* 悬浮时平滑向稍深的高贵紫过渡 */
+  box-shadow: 0 8px 24px rgba(139, 92, 246, 0.3);
+}
+
+.success {
+  color: #ffffff;
+  background: var(--success-gradient);
+  border: 1px solid transparent;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.15);
+}
+
+.success:hover {
+  background: linear-gradient(135deg, #059669, #047857);
+  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.25);
+}
+
+/* ================= ① 标题输入框 ================= */
+
+.title-meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.portfolio-name-input {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 4px 8px;
+  margin-left: -8px;
+  font-family: 'Sora', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--text-main);
+  width: 190px;
+  transition: all 0.2s ease;
+}
+
+.portfolio-name-input:hover:not(:disabled) {
+  background: rgba(139, 92, 246, 0.04);
+  border-color: rgba(139, 92, 246, 0.02);
+  cursor: pointer;
+}
+
+.portfolio-name-input:focus:not(:disabled) {
+  outline: none;
+  background: #ffffff;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.1);
+  cursor: text;
+}
+
+.portfolio-name-input:disabled {
+  cursor: default;
+}
+
+/* ================= WORKSPACE ================= */
+
+.workspace {
+  display: grid;
+  height: calc(100vh - 64px);
+  transition: grid-template-columns 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ================= ② Sidebar 悬浮内透风格 ================= */
+
+.sidebar {
+  padding: 22px;
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-right: 1px solid rgba(233, 227, 245, 0.6);
+  box-shadow: inset -1px 0 rgba(255, 255, 255, 0.5);
+  overflow-y: auto;
+}
+
+/* ================= ③ Panel 轻卡片 ================= */
+
+.panel {
+  background: white;
+  border-radius: 18px;
+  padding: 18px;
+  border: 1px solid rgba(233, 227, 245, 0.7);
+  box-shadow: 0 10px 30px rgba(139, 92, 246, 0.01);
+  margin-bottom: 18px;
+}
+
+.panel h3 {
+  margin-bottom: 14px;
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  opacity: 0.9;
+}
+
+.template-btn {
+  width: 100%;
+  border: 1px solid var(--border-muted);
+  padding: 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-bottom: 10px;
+  background: #fdfcff;
+  text-align: left;
+  font-weight: 600;
+  font-size: 12px;
+  color: #475569;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.template-btn:hover {
+  border-color: #c084fc;
+  background: #ffffff;
+  transform: translateX(4px);
+  color: var(--primary);
+  box-shadow: 0 4px 12px rgba(139, 92, 246, 0.03);
+}
+
+.page-list::-webkit-scrollbar {
+  width: 3px;
+}
+
+.page-list .layer span:last-child {
+  transition: opacity 0.15s ease;
+}
+
+.page-list .layer:hover span:last-child {
+  opacity: 0.9;
+}
+
+.page-list .layer span[style*="color:"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  width: 22px;
+  height: 22px;
+  transition: all 0.2s ease;
+  opacity: 0.35;
+}
+
+.page-list .layer:hover span[style*="color:"] {
+  opacity: 1;
+}
+
+.page-list .layer span[style*="color:"]:hover {
+  background: rgba(239, 68, 68, 0.08);
+  color: #ef4444 !important;
+  transform: scale(1.15);
+}
+
+/* ================= ④ Layer 动感吸附质感 ================= */
+
+.layer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  background: transparent;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.layer:hover {
+  background: white;
+  border-color: #ddd6fe;
+  transform: translateX(4px);
+  box-shadow: 0 4px 12px rgba(139, 92, 246, 0.01);
+}
+
+.layer.active {
+  background: linear-gradient(135deg, rgba(167, 139, 250, 0.1), rgba(99, 102, 241, 0.04));
+  border-color: rgba(167, 139, 250, 0.25);
+}
+
+.layer span:last-child {
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.layer.active span:last-child {
+  color: var(--primary);
+}
+
+/* ================= CANVAS AREA ================= */
+
+.canvas-wrapper {
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-color: #f5f2fa;                                 /* 点阵底色变更为温馨浅紫灰 */
+  background-image: radial-gradient(#d8b4fe 1.2px, transparent 1.2px); /* 点阵本身变成马卡龙淡紫 */
+  background-size: 24px 24px;
+}
+
+.presentation-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.presentation-container:fullscreen,
+.presentation-container:-webkit-full-screen {
+  background-color: #09090b !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  overflow: hidden !important;
+  display: block !important;
+}
+
+/* 常规工作区模式下的画布 */
+.canvas:not(.in-present) {
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+
+  background: white;
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+
+  border: none !important;
+  box-shadow:
+    0 40px 80px rgba(139, 92, 246, 0.04), /* 柔化为浅紫外扩阴影 */
+    0 12px 30px rgba(139, 92, 246, 0.03),
+    0 0 0 1px rgba(139, 92, 246, 0.02);
+
+  overflow: visible;
+  border-radius: 12px;
+  will-change: transform;
+  transform-origin: center center !important;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ⑧ 核心神作：画布背后的淡紫霓虹高空背光环 */
+.canvas:not(.in-present)::before {
+  content: "";
+  position: absolute;
+  inset: -80px;
+  background: radial-gradient(circle, rgba(167, 139, 250, 0.08), transparent 70%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* 演示状态下的画布样式 */
+.canvas.in-present {
+  position: absolute !important;
+  border: none !important;
+  border-radius: 0px !important;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7) !important;
+  transform-origin: top left !important;
+  overflow: hidden !important;
+}
+
+.empty-state {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  pointer-events: none;
+}
+
+/* 🕹️ 全屏悬浮切页工具条 */
+.presentation-controls {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(30, 27, 75, 0.85); /* 优雅微调为极深夜空紫背景 */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 10px 20px;
+  border-radius: 99px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  z-index: 999999 !important;
+  box-shadow: 0 10px 30px rgba(13, 10, 44, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 500;
+  user-select: none;
+}
+
+.presentation-controls button {
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 6px 14px;
+  border-radius: 99px;
+  transition: all 0.2s;
+}
+
+.presentation-controls button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-1px);
+}
+
+.presentation-controls button:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+.presentation-controls .exit-btn {
+  background: #ef4444;
+  margin-left: 8px;
+}
+
+.presentation-controls .exit-btn:hover {
+  background: #dc2626 !important;
+}
+
+/* ================= ELEMENTS ================= */
+
+.canvas-item {
+  position: absolute;
+  outline: 1px solid transparent;
+  outline-offset: 4px;
+  transition: outline 0.1s ease;
+}
+
+.selected {
+  outline: 2px solid var(--primary) !important;
+  box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.15); /* 选定框外溢紫光 */
+}
+
+.canvas-item[contenteditable="true"]:focus {
+  outline: 2px solid var(--primary);
+  background: rgba(139, 92, 246, 0.01);
+}
+
+/* ================= RESIZE HANDLE ================= */
+
+.resize-handle {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid var(--primary);
+  box-shadow: 0 2px 5px rgba(139, 92, 246, 0.2);
+  cursor: nwse-resize;
+  z-index: 10;
+  transition: transform 0.15s ease;
+}
+
+.resize-handle:hover {
+  transform: scale(1.3);
+}
+
+/* ================= ⑨ Properties Panel 高级属性区 ================= */
+
+.properties {
+  padding: 24px;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-left: 1px solid rgba(233, 227, 245, 0.6);
+}
+
+.properties.collapsed {
+  padding: 24px 0px;
+  border-left: 1px solid transparent;
+  background: transparent;
+  backdrop-filter: none;
+}
+
+.properties-inner {
+  min-width: 260px;
+}
+
+.properties h3 {
+  margin-top: 0;
+  margin-bottom: 22px;
+  font-family: 'Sora', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-main);
+  letter-spacing: -0.01em;
+}
+
+.properties label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+}
+
+.properties input,
+.properties select {
+  width: 100%;
+  border: 1px solid var(--border-muted);
+  padding: 10px 14px;
+  border-radius: 9px;
+  margin-bottom: 18px;
+  background: #fdfcff;
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.properties input:focus,
+.properties select:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.1);
+}
+
+.no-selection {
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 400;
+  text-align: center;
+  margin-top: 48px;
+  opacity: 0.8;
+}
+
+.properties input[type="color"] {
+  padding: 5px;
+  height: 38px;
+  cursor: pointer;
+  background: #fdfcff;
+}
+
+::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+::-webkit-color-swatch {
+  border: 1px solid rgba(139, 92, 246, 0.1);
+  border-radius: 5px;
+}
+
+.properties input[type="range"] {
+  padding: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.properties input[type="range"]::-webkit-slider-runnable-track {
+  background: #e9e3f5;
+  height: 5px;
+  border-radius: 99px;
+}
+
+.properties input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--primary);
+  height: 14px;
+  width: 14px;
+  border-radius: 50%;
+  margin-top: -4.5px;
+  box-shadow: 0 2px 4px rgba(139, 92, 246, 0.25);
+  transition: transform 0.1s;
+}
+
+.properties input[type="range"]::-webkit-slider-thumb:active {
+  transform: scale(1.2);
+}
+
+.delete-btn {
+  width: 100%;
+  border: 1px solid #fee2e2;
+  color: #ef4444;
+  padding: 11px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 12px;
+  font-family: inherit;
+  background: #fef2f2;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  margin-top: 12px;
+}
+
+.delete-btn:hover {
+  background: var(--danger-gradient);
+  color: white;
+  border-color: transparent;
+  box-shadow: 0 4px 14px rgba(244, 63, 94, 0.2);
+}
+
+/* 优雅超窄淡紫滚动条 */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.12);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 246, 0.25);
+}
+/* ==========================================================
+   ✨ 修复：全局系统弹窗样式 (System Modal UI)
+   用于替换浏览器自带的 alert/confirm，保持设计语言一致性
+   ========================================================== */
+
+.system-modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(30, 27, 75, 0.4);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999999; /* 确保覆盖所有 UI 层级 */
+}
+
+.system-modal-box {
+  background: white;
+  width: 360px;
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 25px 50px -12px rgba(139, 92, 246, 0.25);
+  animation: modalScale 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes modalScale {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.system-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.system-modal-header h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.system-modal-header .close-btn {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: var(--text-muted);
+}
+
+.system-modal-body p {
+  font-size: 13px;
+  color: #475569;
+  line-height: 1.5;
+  margin-bottom: 24px;
+}
+
+.system-modal-footer {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.system-modal-footer .btn {
+  margin: 0; /* 清除默认布局影响 */
+}
+
+.btn-confirm {
+  background: var(--primary-gradient) !important;
+  color: white !important;
+  border: none !important;
+}
+
+/* ==========================================================
+   🔧 修复：侧边栏删除图标的视觉对齐
+   确保“❌”号在删除操作时有更好的交互反馈
+   ========================================================== */
+
+.delete-page-icon {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 24px !important;
+  height: 24px !important;
+  border-radius: 6px;
+  background: transparent;
+  transition: all 0.2s !important;
+}
+
+.delete-page-icon:hover {
+  background: #fee2e2 !important; /* 悬浮时显示柔和的淡红背景 */
+  transform: scale(1.1);
+}
+/* ==========================================================
+    ✨ 强制锁定：确保侧边栏字体样式永不跳变
+    ========================================================== */
+
+ /* 1. 强制统一 .layer 容器的显示行为 */
+ :host .layer {
+   display: flex !important;
+   align-items: center !important;
+   justify-content: space-between !important;
+   padding: 12px 14px !important;
+   border-radius: 14px !important;
+   border: 1px solid transparent !important;
+   transition: all 0.25s ease !important;
+   cursor: pointer;
+ }
+
+ /* 2. 核心修复：精准锁定文字样式 */
+ :host .page-text {
+   font-family: 'Outfit', sans-serif !important;
+   font-size: 13px !important;       /* 统一锁定大小 */
+   font-weight: 600 !important;      /* 统一锁定字重 */
+   color: #475569 !important;        /* 统一锁定颜色 */
+   line-height: 1.2 !important;      /* 统一行高 */
+   pointer-events: none;             /* 防止点击穿透 */
+   -webkit-font-smoothing: antialiased !important;
+ }
+
+ /* 3. 激活状态下的颜色一致性 */
+ :host .layer.active .page-text {
+   color: var(--primary) !important;
+ }
+
+ /* 4. 删除图标的布局固定 */
+ :host .delete-page-icon {
+   display: flex !important;
+   align-items: center !important;
+   justify-content: center !important;
+   width: 24px !important;
+   height: 24px !important;
+   flex-shrink: 0 !important;
+   border-radius: 6px !important;
+   font-size: 11px !important;
+   transition: all 0.2s ease !important;
+ }
+
+ :host .delete-page-icon:hover {
+   background: #fee2e2 !important;
+   transform: scale(1.1);
+ }

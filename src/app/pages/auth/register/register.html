@@ -1,0 +1,27 @@
+<div class="auth-container">
+
+  <div class="card">
+
+    <h2>Create Account</h2>
+
+    <input type="email" placeholder="Email" [(ngModel)]="email" />
+    <input type="password" placeholder="Password" [(ngModel)]="password" />
+
+    <select [(ngModel)]="role">
+      <option value="student">Student</option>
+      <option value="admin">Admin</option>
+    </select>
+
+    <button (click)="register()" [disabled]="loading">
+      {{ loading ? 'Creating...' : 'Register' }}
+    </button>
+
+    <div *ngIf="error" style="color:red; margin-top:10px;">
+      {{ error }}
+    </div>
+
+    <a routerLink="/login">Already have account?</a>
+
+  </div>
+
+</div>

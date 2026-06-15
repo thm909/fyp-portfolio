@@ -1,0 +1,53 @@
+<div class="settings">
+  <div class="topbar">
+    <div>
+      <h1>Settings</h1>
+      <p>Manage your account preferences</p>
+    </div>
+    <button class="btn" (click)="goBack()">← Back to Dashboard</button>
+  </div>
+
+  <div class="layout">
+    <div class="sidebar">
+      <div class="menu active">Profile</div>
+      <div class="menu">Security</div>
+      <div class="menu">Preferences</div>
+    </div>
+
+    <div class="content">
+      <div class="card">
+        <div class="profile-header">
+          <img [src]="user.avatar" />
+          <div style="flex: 1;">
+            <h2>{{ user.name }}</h2>
+            <p>{{ user.email }}</p>
+          </div>
+          <button class="btn" (click)="toggleEdit()">{{ editing ? 'Cancel' : 'Edit Profile' }}</button>
+        </div>
+
+        <div *ngIf="editing" class="form" style="margin-top: 24px;">
+          <div class="field"><label>Name</label><input [(ngModel)]="user.name" /></div>
+          <div class="field"><label>Email</label><input [(ngModel)]="user.email" /></div>
+          <button class="btn primary" (click)="saveProfile()">Save Changes</button>
+        </div>
+      </div>
+
+      <div class="card" style="border-color: #fee2e2;">
+        <h3>Security</h3>
+        <p style="margin-bottom: 16px;">Control your account sessions</p>
+
+        <div class="logout-wrapper">
+          <button *ngIf="!isLoggingOut" class="btn danger-btn" (click)="triggerLogout()">
+            Sign Out
+          </button>
+
+          <div *ngIf="isLoggingOut" class="confirm-box">
+            <span class="confirm-text">Are you sure?</span>
+            <button class="btn primary" (click)="confirmLogout()">Yes, Sign Out</button>
+            <button class="btn subtle" (click)="cancelLogout()">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

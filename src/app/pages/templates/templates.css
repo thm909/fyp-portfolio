@@ -1,0 +1,264 @@
+/* =======================================================
+   UNIFIED SAAS TYPOGRAPHY SYSTEM
+   Outfit (Headings) + Inter (Body/UI)
+======================================================= */
+
+:root {
+  --font-heading: 'Outfit', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* 全局应用 */
+body, .page {
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =========================
+   PAGE
+========================= */
+.page {
+  padding: 30px;
+  background: #f6f7fb;
+}
+
+/* =========================
+   HERO
+========================= */
+.hero {
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  color: white;
+  padding: 40px;
+  border-radius: 16px;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: 28px;
+  font-family: var(--font-heading);
+}
+
+.hero p {
+  opacity: 0.9;
+}
+
+/* =========================
+   SEARCH
+========================= */
+.search-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  margin-top: 15px;
+}
+
+.search {
+  width: 100%;
+  padding: 12px 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.25);
+  background: rgba(255,255,255,0.15);
+  color: white;
+  font-size: 14px;
+  font-family: var(--font-body);
+  outline: none;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: all 0.25s ease;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08);
+}
+
+.search::placeholder {
+  color: rgba(255,255,255,0.65);
+  font-size: 13px;
+  font-family: var(--font-body);
+}
+
+.search:focus {
+  background: rgba(255,255,255,0.25);
+  border-color: rgba(255,255,255,0.6);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15), 0 0 0 4px rgba(255,255,255,0.12);
+}
+
+/* =========================
+   CATEGORY
+========================= */
+.categories {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.categories button {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.25);
+  background: rgba(255,255,255,0.12);
+  color: white;
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.categories button:hover {
+  transform: translateY(-2px);
+  background: rgba(255,255,255,0.22);
+}
+
+.categories .active {
+  background: white;
+  color: #4f46e5;
+  font-weight: 600;
+}
+
+/* =========================
+   GRID & CARD
+========================= */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+}
+
+.img-wrapper img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+.content {
+  padding: 10px;
+}
+
+.content h3 {
+  margin: 0;
+  font-family: var(--font-heading);
+}
+
+.content p {
+  font-size: 12px;
+  color: gray;
+  font-family: var(--font-body);
+}
+
+.actions {
+  display: flex;
+  gap: 6px;
+  padding: 10px;
+}
+
+.actions button {
+  flex: 1;
+  padding: 6px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: var(--font-body);
+}
+
+.primary {
+  background: #4f46e5;
+  color: white;
+}
+
+/* =========================
+   BACKDROP
+========================= */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  backdrop-filter: blur(6px);
+  z-index: 50;
+}
+
+/* =========================
+   PREVIEW PANEL
+========================= */
+.preview-modal {
+  position: fixed;
+  top: 50%;
+  right: 28px;
+  transform: translateY(-50%);
+  width: 480px;
+  max-height: 92vh;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(22px);
+  border-radius: 20px;
+  padding: 16px;
+  z-index: 60;
+  box-shadow: 0 30px 70px rgba(0,0,0,0.35);
+  display: flex;
+  flex-direction: column;
+}
+
+.preview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.close-btn {
+  border: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  cursor: pointer;
+  background: #f3f4f6;
+}
+
+/* =========================
+   CANVAS & TEXT
+========================= */
+.canvas-preview {
+  width: 1200px;
+  height: 800px;
+  background: white;
+  border: 1px solid #eee;
+  border-radius: 14px;
+  position: relative;
+  overflow: hidden;
+  margin: 14px 0;
+  transform: scale(0.38);
+  transform-origin: top left;
+  pointer-events: none;
+}
+
+.el {
+  position: absolute;
+  font-size: 14px;
+  word-break: break-word;
+  font-family: var(--font-body);
+}
+
+.el div {
+  white-space: pre-wrap;
+}
+
+.use-btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--font-body);
+}

@@ -1,0 +1,45 @@
+<div class="auth-container">
+
+  <div class="card">
+
+      <!-- Logo 区 -->
+      <div class="logo-section">
+        <div class="logo">✦</div>
+        <h2>Portfolio Builder</h2>
+        <p>Create your digital portfolio</p>
+      </div>
+    <h2>Login</h2>
+
+    <!-- EMAIL -->
+    <input
+      type="email"
+      placeholder="Email"
+      [(ngModel)]="email"
+      name="email"
+    />
+
+    <!-- PASSWORD -->
+    <input
+      type="password"
+      placeholder="Password"
+      [(ngModel)]="password"
+      name="password"
+    />
+
+    <!-- LOGIN BUTTON -->
+    <button (click)="login()" [disabled]="loading">
+      {{ loading ? 'Logging in...' : 'Login' }}
+    </button>
+
+    <!-- ERROR -->
+    <p class="error" *ngIf="error">{{ error }}</p>
+
+    <!-- REGISTER LINK -->
+    <div class="link">
+      <span>Don't have an account?</span>
+      <a routerLink="/register">Create account</a>
+    </div>
+
+  </div>
+
+</div>

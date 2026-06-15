@@ -1,0 +1,156 @@
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero">
+
+    <h1>Design your portfolio in minutes</h1>
+    <p>Choose a professional template and preview instantly</p>
+
+    <!-- SEARCH -->
+    <div class="search-wrapper">
+
+      <span class="search-icon"></span>
+
+      <input
+        class="search"
+        type="text"
+        [(ngModel)]="searchText"
+        (input)="onSearchChange()"
+        placeholder="Search templates..."
+      />
+
+      <button
+        class="clear-btn"
+        *ngIf="searchText"
+        (click)="searchText=''; onSearchChange()">
+        ✕
+      </button>
+
+    </div>
+
+    <!-- CATEGORY -->
+    <div class="categories">
+
+      <button
+        *ngFor="let c of categories"
+        (click)="onCategoryChange(c)"
+        [class.active]="selectedCategory === c">
+
+        {{ c }}
+
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- GRID -->
+  <div class="grid">
+
+    <div class="card"
+         *ngFor="let t of filteredTemplates; trackBy: trackById">
+
+      <div class="img-wrapper">
+        <img
+          [src]="getImage(t)"
+          (error)="onImgError($event)"
+          (click)="openTemplate(t)"
+        />
+      </div>
+
+      <div class="content">
+        <h3>{{ t.name }}</h3>
+        <p>{{ t.layout }}</p>
+      </div>
+
+      <div class="actions">
+
+        <button (click)="openTemplate(t); $event.stopPropagation()">
+          Preview
+        </button>
+
+        <button class="primary"
+                (click)="useTemplate(t); $event.stopPropagation()">
+          Use
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- =========================
+     BACKDROP
+========================= -->
+<div
+  class="backdrop"
+  *ngIf="showPreview"
+  (click)="closePreview()">
+</div>
+
+<!-- =========================
+     FLOATING PREVIEW (CANVA STYLE)
+========================= -->
+<div
+  class="preview-modal"
+  *ngIf="showPreview"
+  (click)="$event.stopPropagation()">
+
+  <!-- HEADER -->
+  <div class="preview-header">
+
+    <div>
+      <h2>{{ selectedTemplate?.name }}</h2>
+      <small>{{ selectedTemplate?.layout }}</small>
+    </div>
+
+    <button class="close-btn"
+            (click)="closePreview()">
+      ✕
+    </button>
+
+  </div>
+
+  <!-- DESCRIPTION -->
+  <div class="desc">
+    Live Canva-style preview
+  </div>
+
+  <!-- =========================
+       CANVAS (SCALED LIKE CANVA)
+  ========================= -->
+  <div class="canvas-wrapper">
+
+    <div class="canvas-preview">
+
+      <div
+        *ngFor="let el of previewDesign?.elements || []"
+        class="el"
+        [ngStyle]="getElementStyle(el)">
+
+        <!-- TEXT -->
+        <div *ngIf="el.type === 'text'"
+             [style.fontSize.px]="el.fontSize"
+             [style.color]="el.color">
+
+          {{ el.value }}
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ACTION -->
+  <button
+    class="use-btn"
+    (click)="useTemplate(selectedTemplate)">
+    Use This Template
+  </button>
+
+</div>
